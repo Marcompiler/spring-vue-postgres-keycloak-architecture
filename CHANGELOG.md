@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Backend : `spring-boot-starter-parent` -> 4.2.1
   - SSO : Keycloak -> 26.8
 
+### Removed
+
+- IDE-specific files have been removed from the repository to avoid tying it to a specific IDE or settings.
+
 ### Fixed
 
 - [BaseJpaEntity](./backend/app/src/main/java/com/marcompiler/backend/common/BaseJpaEntity.java) : Default value for `createdAt` set to current datetime.
