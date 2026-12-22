@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "keycloak-js": "^26.1.5",
-    "vue": "^3.5.13",
+    "vue": "^3.5.43",
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
@@ -23,7 +23,7 @@
     "eslint-plugin-vue": "^10.0.0",
     "globals": "^16.0.0",
     "prettier": "^3.5.3",
-    "vite": "^6.4.1",
+    "vite": "^6.4.5",
     "vite-plugin-vue-devtools": "^7.7.2"
   }
 }
