@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [MyUserController](./backend/app/src/main/java/com/marcompiler/backend/users/MyUserController.java) : Use of [`MyUserService`](./backend/app/src/main/java/com/marcompiler/backend/users/MyUserService.java) instead of [MyUserRepository](./backend/app/src/main/java/com/marcompiler/backend/users/MyUserRepository.java) directly.
 - [HelloWorldController](./backend/app/src/main/java/com/marcompiler/backend/helloworld/HelloWorldController.java) : Use of [`HelloWorldService`](./backend/app/src/main/java/com/marcompiler/backend/helloworld/HelloWorldService.java) instead of [HelloWorldRepository](./backend/app/src/main/java/com/marcompiler/backend/helloworld/HelloWorldRepository.java) directly.
 - Backend READMEs updated to include the new services layer.
+- Upgrade dependencies: 
+  - Backend : `spring-boot-starter-parent` -> 4.2.1
+  - SSO : Keycloak -> 26.8
 
 ### Fixed
 
