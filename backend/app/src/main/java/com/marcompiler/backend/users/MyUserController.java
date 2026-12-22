@@ -3,7 +3,6 @@ package com.marcompiler.backend.users;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.oauth2.core.oidc.StandardClaimNames;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
@@ -14,41 +13,40 @@ import java.util.Map;
 @RequestMapping("/api/users")
 public class MyUserController {
 
-    private final MyUserRepository userRepository;
+    private final MyUserService myUserService;
 
-    public MyUserController(MyUserRepository userRepository) {
-        this.userRepository = userRepository;
+    public MyUserController(MyUserService myUserService) {
+        this.myUserService = myUserService;
     }
 
     @GetMapping
     public ResponseEntity<List<MyUser>> getUsers() {
-        List<MyUser> users = userRepository.findAll();
+        List<MyUser> users = myUserService.getUsers();
         return ResponseEntity.ok(users);
     }
 
     @GetMapping("/id/{id}")
     public ResponseEntity<MyUser> getUserById(@PathVariable Long id) {
-        return userRepository.findById(id)
+        return myUserService.getUserById(id)
             .map(ResponseEntity::ok)
             .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @GetMapping("/sub/{sub}")
     public ResponseEntity<MyUser> getUserBySub(@PathVariable String sub) {
-        return userRepository.findBySub(sub)
+        return myUserService.getUserBySub(sub)
             .map(ResponseEntity::ok)
             .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @GetMapping("/surname/{surname}")
     public ResponseEntity<MyUser> getUserBySurname(@PathVariable String surname) {
-        return userRepository.findBySurname(surname)
+        return myUserService.getUserBySurname(surname)
             .map(ResponseEntity::ok)
             .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping("/register")
-    @PreAuthorize("hasRole('demo:write:users')")
     public ResponseEntity<?> register(JwtAuthenticationToken auth, @RequestBody Map<String, String> payload)
     {
         try {
@@ -57,7 +55,7 @@ public class MyUserController {
 
             MyUser newUser = new MyUser(sub, surname);
 
-            MyUser result = userRepository.save(newUser);
+            MyUser result = myUserService.saveUser(newUser);
 
             return ResponseEntity.ok(result.getId());
         }
@@ -75,11 +73,10 @@ public class MyUserController {
     }
 
     @DeleteMapping("/delete/{id}")
-    @PreAuthorize("hasRole('demo:write:users')")
     public ResponseEntity<?> deleteUser(@PathVariable Long id) {
 
-        if (userRepository.existsById(id)) {
-            userRepository.deleteById(id);
+        if (myUserService.userExistsById(id)) {
+            myUserService.deleteUserById(id);
         } else {
             return ResponseEntity.notFound().build();
         }

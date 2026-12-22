@@ -43,15 +43,15 @@ public class SecurityConfig {
                 // .csrf(csrf -> csrf.ignoringRequestMatchers("/api/helloworld/**")) // Use it instead if you want to disable CSRF only on certain RequestMapping
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(PUBLIC_PATHS).permitAll() // Use it for public endpoints
-                        .requestMatchers("/api/helloworld/user/**").hasAnyRole("demo-role-users", "demo-role-admins")
-                        .requestMatchers("/api/helloworld/admin/**").hasRole("demo-role-admins")
+                        .requestMatchers("/api/helloworld/user/**").hasAnyRole("demo-role-users", "demo-role-admins") // Example for role on paths
+                        .requestMatchers("/api/helloworld/admin/**").hasRole("demo-role-admins") // Example for role on paths
                         .anyRequest().authenticated() // All other requests need to be authenticated
                 )
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2
-                    .jwt(Customizer.withDefaults())
+                    .jwt(jwt -> jwt.jwtAuthenticationConverter(myJwtAuthenticationConverter()))
                 );
 
         return httpSecurity.build();
@@ -59,7 +59,7 @@ public class SecurityConfig {
 
     @Bean
     @SuppressWarnings("unchecked") // We assume that the Keycloak data structure is known.
-    public JwtAuthenticationConverter jwtAuthenticationConverter() {
+    public JwtAuthenticationConverter myJwtAuthenticationConverter() {
         JwtGrantedAuthoritiesConverter defaultConverter = new JwtGrantedAuthoritiesConverter();
 
         JwtAuthenticationConverter jwtAuthenticationConverter = new JwtAuthenticationConverter();
