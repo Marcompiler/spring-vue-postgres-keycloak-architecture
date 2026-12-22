@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.3.0] - 2026-12-22 - Services added + Fixes
+
+### Added
+
+- [MyUserService](./backend/app/src/main/java/com/marcompiler/backend/users/MyUserService.java) : Added a service for users.
+- [HelloWorldService](./backend/app/src/main/java/com/marcompiler/backend/helloworld/HelloWorldService.java) : Added a service for helloWorlds.
+
+### Changed
+
+- [MyUserController](./backend/app/src/main/java/com/marcompiler/backend/users/MyUserController.java) : Use of [`MyUserService`](./backend/app/src/main/java/com/marcompiler/backend/users/MyUserService.java) instead of [MyUserRepository](./backend/app/src/main/java/com/marcompiler/backend/users/MyUserRepository.java) directly.
+- [HelloWorldController](./backend/app/src/main/java/com/marcompiler/backend/helloworld/HelloWorldController.java) : Use of [`HelloWorldService`](./backend/app/src/main/java/com/marcompiler/backend/helloworld/HelloWorldService.java) instead of [HelloWorldRepository](./backend/app/src/main/java/com/marcompiler/backend/helloworld/HelloWorldRepository.java) directly.
+- Backend READMEs updated to include the new services layer.
+
+### Fixed
+
+- [BaseJpaEntity](./backend/app/src/main/java/com/marcompiler/backend/common/BaseJpaEntity.java) : Default value for `createdAt` set to current datetime.
+- [MyUserRepository](./backend/app/src/main/java/com/marcompiler/backend/users/MyUserRepository.java) : `deleteById` removed, duplicate with the one already brought by `JpaRepository`.
+- [CHANGELOG](CHANGELOG.md) : Added a missing feature in [v1.2.0](#v120---2026-07-10---database-migrations-with-flyway--minor-fixes) regarding the deletion of users in backend/frontend.
+
+### Security
+
+- **Upgrade dependencies** to address numerous **CVE vulnerabilities** on the **frontend** (*dependabot*).
+
 ## [v1.2.0] - 2026-07-10 - Database migrations with Flyway + minor fixes
 
 ### Added
@@ -155,6 +178,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - LICENSE added.
 - DEV_JOURNEY(.fr).md added.
 
+[v1.3.0]: https://github.com/Marcompiler/spring-vue-postgres-keycloak-architecture/compare/v1.2.0...v1.3.0
 [v1.2.0]: https://github.com/Marcompiler/spring-vue-postgres-keycloak-architecture/compare/v1.1.0...v1.2.0
 [v1.1.0]: https://github.com/Marcompiler/spring-vue-postgres-keycloak-architecture/compare/v1.0.6...v1.1.0
 [v1.0.6]: https://github.com/Marcompiler/spring-vue-postgres-keycloak-architecture/compare/v1.0.5...v1.0.6
